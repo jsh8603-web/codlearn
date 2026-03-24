@@ -1,0 +1,29 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "claude-tmux",
+      "type": "shell",
+      "command": "timeout=30; while [ $timeout -gt 0 ] && ! tmux -S /tmp/button-tmux/default has-session -t btn-Codlearn 2>/dev/null; do sleep 0.5; timeout=$((timeout-1)); done; tmux -S /tmp/button-tmux/default attach-session -t btn-Codlearn",
+      "options": {
+        "shell": {
+          "executable": "C:\\msys64\\usr\\bin\\bash.exe",
+          "args": [
+            "-l",
+            "-c"
+          ]
+        }
+      },
+      "runOptions": {
+        "runOn": "folderOpen"
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated"
+      },
+      "isBackground": true,
+      "problemMatcher": []
+    }
+  ]
+}
